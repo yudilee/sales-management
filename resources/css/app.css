@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+
+    /* Custom scrollbar — light mode */
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+    }
+
+    /* Custom scrollbar — dark mode */
+    .dark ::-webkit-scrollbar-track,
+    .dark::-webkit-scrollbar-track {
+        background: #1a1a2e;
+    }
+
+    .dark ::-webkit-scrollbar-thumb,
+    .dark::-webkit-scrollbar-thumb {
+        background: #05c8ad;
+        border-radius: 3px;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover,
+    .dark::-webkit-scrollbar-thumb:hover {
+        background: #1de4c6;
+    }
+
+    /* Smooth transitions for dark mode toggle */
+    *,
+    *::before,
+    *::after {
+        transition-property: background-color, border-color, color;
+        transition-duration: 150ms;
+        transition-timing-function: ease;
+    }
+
+    /* Exclude elements that define their own transitions */
+    a,
+    button,
+    .btn,
+    .stat-card,
+    [x-transition],
+    [class*="transition-"] {
+        transition-property: all;
+    }
+}
+
+@layer components {
+
+    /* Glassmorphism card */
+    .glass-card {
+        @apply backdrop-blur-lg rounded-2xl shadow-xl;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Stat card */
+    .stat-card {
+        @apply bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5;
+        border: 1px solid #f3f4f6;
+        transition: all 0.3s ease;
+    }
+
+    .dark .stat-card {
+        border-color: #374151;
+        @apply shadow-gray-900/20;
+    }
+
+    .stat-card:hover {
+        @apply shadow-md;
+        transform: translateY(-2px);
+    }
+
+    /* Table styles */
+    .data-table {
+        @apply w-full text-sm text-left;
+    }
+
+    .data-table thead th {
+        @apply px-4 py-3 font-semibold text-xs uppercase tracking-wider;
+        background: #111827;
+        color: #1de4c6;
+    }
+
+    .data-table thead th:first-child {
+        @apply rounded-tl-lg;
+    }
+
+    .data-table thead th:last-child {
+        @apply rounded-tr-lg;
+    }
+
+    .data-table tbody tr {
+        transition: background-color 0.15s ease;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .dark .data-table tbody tr {
+        border-bottom-color: #374151;
+    }
+
+    .data-table tbody tr:hover {
+        background-color: rgba(5, 200, 173, 0.05);
+    }
+
+    .dark .data-table tbody tr:hover {
+        background-color: rgba(5, 200, 173, 0.1);
+    }
+
+    .data-table tbody td {
+        @apply px-4 py-3 text-gray-700 dark:text-gray-300;
+    }
+
+    .data-table tbody tr:last-child td:first-child {
+        @apply rounded-bl-lg;
+    }
+
+    .data-table tbody tr:last-child td:last-child {
+        @apply rounded-br-lg;
+    }
+
+    /* Badge styles — with dark mode variants */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+
+    .badge-tosca {
+        background: #c7fff3;
+        color: #0a665d;
+    }
+
+    .dark .badge-tosca {
+        background: rgba(5, 200, 173, 0.15);
+        color: #4ffbda;
+    }
+
+    .badge-warning {
+        @apply bg-amber-100 text-amber-800;
+    }
+
+    .dark .badge-warning {
+        @apply bg-amber-900/30 text-amber-300;
+    }
+
+    .badge-success {
+        @apply bg-emerald-100 text-emerald-800;
+    }
+
+    .dark .badge-success {
+        @apply bg-emerald-900/30 text-emerald-300;
+    }
+
+    .badge-danger {
+        @apply bg-red-100 text-red-800;
+    }
+
+    .dark .badge-danger {
+        @apply bg-red-900/30 text-red-300;
+    }
+
+    /* Button styles */
+    .btn {
+        @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold;
+        transition: all 0.2s ease;
+    }
+
+    .btn:focus {
+        @apply outline-none ring-2 ring-offset-1;
+    }
+
+    .btn-approve {
+        @apply text-white shadow-sm;
+        background: #00a28e;
+    }
+
+    .btn-approve:hover {
+        background: #058173;
+    }
+
+    .btn-approve:focus {
+        @apply ring-tosca-400;
+    }
+
+    .btn-reject {
+        @apply bg-red-500 text-white shadow-sm;
+    }
+
+    .btn-reject:hover {
+        @apply bg-red-600;
+    }
+
+    .btn-reject:focus {
+        @apply ring-red-400;
+    }
+
+    .btn-disabled {
+        @apply bg-gray-200 text-gray-400 cursor-not-allowed;
+    }
+
+    .dark .btn-disabled {
+        @apply bg-gray-700 text-gray-500;
+    }
+
+    /* Section card */
+    .section-card {
+        @apply bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden;
+        border: 1px solid #f3f4f6;
+    }
+
+    .dark .section-card {
+        border-color: #374151;
+        @apply shadow-gray-900/20;
+    }
+
+    .section-header {
+        @apply px-6 py-4 flex items-center gap-3;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .dark .section-header {
+        border-bottom-color: #374151;
+    }
+
+    .section-header h3 {
+        @apply text-base font-semibold text-gray-900 dark:text-gray-100;
+    }
+
+    .section-body {
+        @apply p-6;
+    }
+
+    /* Dark mode text helpers */
+    .dark .text-gray-900 {
+        color: #f3f4f6;
+    }
+
+    .dark .text-gray-800 {
+        color: #e5e7eb;
+    }
+
+    .dark .text-gray-700 {
+        color: #d1d5db;
+    }
+
+    .dark .text-gray-600 {
+        color: #9ca3af;
+    }
+
+    .dark .text-gray-500 {
+        color: #9ca3af;
+    }
+
+    /* Form inputs dark mode */
+    .dark input[type="text"],
+    .dark input[type="email"],
+    .dark input[type="password"],
+    .dark input[type="number"],
+    .dark input[type="tel"],
+    .dark input[type="url"],
+    .dark input[type="search"],
+    .dark input[type="date"],
+    .dark textarea,
+    .dark select {
+        @apply bg-gray-700 border-gray-600 text-gray-100 placeholder-gray-400;
+    }
+
+    .dark input[type="text"]:focus,
+    .dark input[type="email"]:focus,
+    .dark input[type="password"]:focus,
+    .dark input[type="number"]:focus,
+    .dark input[type="tel"]:focus,
+    .dark input[type="url"]:focus,
+    .dark input[type="search"]:focus,
+    .dark input[type="date"]:focus,
+    .dark textarea:focus,
+    .dark select:focus {
+        @apply ring-tosca-500 border-tosca-500;
+    }
+}

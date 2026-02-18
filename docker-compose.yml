@@ -1,0 +1,20 @@
+services:
+  app-new:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: laravel-app-new
+    container_name: laravel-app-new
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8081:80"
+      - "5173:5173"
+    networks:
+      - sales_laravel
+
+networks:
+  sales_laravel:
+    external: true
