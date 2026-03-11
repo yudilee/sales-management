@@ -5,6 +5,7 @@ namespace Tests\Feature\Api;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class AuthApiTest extends TestCase
@@ -20,9 +21,10 @@ class AuthApiTest extends TestCase
 
     public function test_api_login_successful()
     {
-        $password = 'secret123';
+        $password = Str::random(12);
+        $username = Str::random(8);
         $user = User::create([
-            'username' => 'apiuser', // Max 10 chars
+            'username' => $username, // Max 10 chars
             'employeeid' => 'APIUSER',
             'firstname' => 'Test',
             'lastname' => 'User',
@@ -41,7 +43,7 @@ class AuthApiTest extends TestCase
         ]);
 
         $response = $this->postJson('/api/login', [
-            'username' => 'apiuser',
+            'username' => $username,
             'password' => $password,
         ]);
 
@@ -52,8 +54,8 @@ class AuthApiTest extends TestCase
     public function test_api_login_failed_invalid_credentials()
     {
         $response = $this->postJson('/api/login', [
-            'username' => 'nonexist',
-            'password' => 'wrongpass',
+            'username' => Str::random(8),
+            'password' => Str::random(12),
         ]);
 
         $response->assertStatus(422); // ValidationException throws 422
@@ -61,12 +63,13 @@ class AuthApiTest extends TestCase
 
     public function test_api_logout_successful()
     {
+        $password = Str::random(12);
         $user = User::create([
             'username' => 'logoutuser', // Max 10 chars
             'employeeid' => 'LOGOUT',
             'firstname' => 'Logout',
-            'mpaswrd' => Hash::make('password'),
-            'password' => Hash::make('password'),
+            'mpaswrd' => Hash::make($password),
+            'password' => Hash::make($password),
             'mlevel' => 1,
             'category' => 1,
             'id_brc' => 1,
@@ -92,12 +95,13 @@ class AuthApiTest extends TestCase
 
     public function test_api_user_details()
     {
+        $password = Str::random(12);
         $user = User::create([
             'username' => 'detailuser', // Max 10 chars
             'employeeid' => 'DETAIL',
             'firstname' => 'Detail',
-            'mpaswrd' => Hash::make('password'),
-            'password' => Hash::make('password'),
+            'mpaswrd' => Hash::make($password),
+            'password' => Hash::make($password),
             'mlevel' => 1,
             'category' => 1,
             'id_brc' => 1,

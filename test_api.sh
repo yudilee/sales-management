@@ -1,8 +1,14 @@
 #!/bin/bash
 
-BASE_URL="http://localhost:8081/api"
-USERNAME="supervisor"
-PASSWORD="supervisor123"
+BASE_URL="${API_BASE_URL:-http://localhost:8081/api}"
+USERNAME="${API_USERNAME}"
+PASSWORD="${API_PASSWORD}"
+
+if [ -z "$USERNAME" ] || [ -z "$PASSWORD" ]; then
+    echo "Error: API_USERNAME and API_PASSWORD environment variables must be set."
+    echo "Usage: API_USERNAME=supervisor API_PASSWORD=your_pass ./test_api.sh"
+    exit 1
+fi
 
 echo "Testing API Login..."
 
